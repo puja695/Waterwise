@@ -1,0 +1,39 @@
+services:
+  mongodb:
+    image: mongo:6
+    container_name: waterwise-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build: ./backend
+    container_name: waterwise-backend
+    env_file:
+      - .env
+    depends_on:
+      - mongodb
+    ports:
+      - "8000:8000"
+
+  simulator:
+    build: ./simulator
+    container_name: waterwise-simulator
+    env_file:
+      - .env
+    depends_on:
+      - backend
+
+  dashboard:
+    build: ./dashboard
+    container_name: waterwise-dashboard
+    env_file:
+      - .env
+    depends_on:
+      - backend
+    ports:
+      - "8501:8501"
+
+volumes:
+  mongo_data:

@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Node / misc
+node_modules/
+dist/
+
+# OS
+.DS_Store
+
+# Streamlit cache
+dashboard/.streamlit/
+
+# Docker
+*.log
